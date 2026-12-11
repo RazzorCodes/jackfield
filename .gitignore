@@ -6,3 +6,6 @@
 
 # Editor Files
 .zed
+
+# Local development planning
+/.docs/

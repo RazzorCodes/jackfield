@@ -1,6 +1,7 @@
 // Crate root. Re-exports the public API and wires up the optional Python extension module.
 pub mod components;
 pub mod integrations;
+pub mod jackrabbit;
 
 pub use components::{
     AffinityRouter, BaseMessage, BlindRouter, Bus, BusCmdHandle, Consumer, Dimension, DimState,
