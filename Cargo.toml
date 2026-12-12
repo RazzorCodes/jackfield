@@ -1,3 +1,8 @@
+[workspace]
+members = ["jr-work"]
+default-members = ["."]
+resolver = "3"
+
 [package]
 name = "jackfield"
 version = "0.2.0"
@@ -17,6 +22,9 @@ futures-util     = { version = "0.3",  optional = true }
 serde_json       = { version = "1",    optional = true }
 
 serde = { version = "1", features = ["derive", "rc"], optional = true }
+jr-work = { path = "jr-work", optional = true }
+zbus = { version = "5.13", features = ["blocking"], optional = true }
+libc = { version = "0.2", optional = true }
 
 pyo3 = { version = "0.23", features = ["extension-module", "abi3-py38"], optional = true }
 
@@ -32,6 +40,8 @@ grpc      = ["dep:tonic", "dep:tonic-health", "dep:tokio-stream", "dep:prost", "
 websocket = ["dep:tokio-tungstenite", "dep:futures-util", "dep:prost", "dep:prost-build", "dep:serde_json"]
 network   = ["grpc", "websocket"]
 jackrabbit-tcp = ["dep:serde", "dep:serde_json", "tokio/net", "tokio/io-util"]
+jackrabbit-mesh = ["jackrabbit-tcp", "dep:zbus", "dep:libc", "dep:tokio-stream"]
+jackrabbit-work = ["dep:jr-work"]
 python    = ["dep:pyo3"]
 default   = []
 
