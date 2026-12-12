@@ -4,7 +4,7 @@ CARGO_MANIFEST := $(ROOT)Cargo.toml
 PY_INTEGRATION := $(ROOT)src/integrations/python
 
 MATURIN := $(VENV)/bin/maturin
-PYTEST  := $(VENV)/bin/pytest
+PYTEST  := $(VENV)/bin/python -m pytest
 TWINE   := $(VENV)/bin/twine
 
 .PHONY: test test-rs test-py dev release-dev venv
@@ -21,7 +21,7 @@ test-rs:
 	cargo test --features network
 
 test-py: dev
-	$(PYTEST) tests/test_integration.py -v
+	$(PYTEST) tests/test_integration.py tests/test_python_blackbox.py tests/test_mdns_container.py -v
 
 dev: venv
 	cd $(PY_INTEGRATION) && $(MATURIN) develop

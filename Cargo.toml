@@ -5,7 +5,7 @@ resolver = "3"
 
 [package]
 name = "jackfield"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 
 [dependencies]
@@ -42,7 +42,7 @@ network   = ["grpc", "websocket"]
 jackrabbit-tcp = ["dep:serde", "dep:serde_json", "tokio/net", "tokio/io-util"]
 jackrabbit-mesh = ["jackrabbit-tcp", "dep:zbus", "dep:libc", "dep:tokio-stream"]
 jackrabbit-work = ["dep:jr-work"]
-python    = ["dep:pyo3"]
+python    = ["dep:pyo3", "jackrabbit-mesh", "tokio/rt-multi-thread"]
 default   = []
 
 [lib]
